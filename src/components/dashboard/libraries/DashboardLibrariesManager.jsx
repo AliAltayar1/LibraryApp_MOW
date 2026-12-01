@@ -24,7 +24,6 @@ import {
   Building,
   Info,
   HelpCircle,
-  ExternalLink,
 } from "lucide-react";
 import { librariesService } from "@/services/librariesService";
 import { Badge } from "@/ui/Badge";
@@ -388,13 +387,11 @@ export function DashboardLibrariesManager() {
           دليل المكتبات والمراكز الوقفية
         </h2>
         <p className="text-sm text-foreground-muted mb-6 leading-relaxed">
-          صفحة الإدارة مخصصة لمدراء المنظومة وأمناء المكتبات. بصفتك قارئاً مسجلاً،
-          يمكنك استعراض المكتبات والمراكز التابعة لمحافظتك عبر الدليل العام الموحد.
+          صفحة الإدارة مخصصة لمدراء المنظومة وأمناء المكتبات المعتمدين.
         </p>
-        <Link href="/libraries">
+        <Link href="/dashboard">
           <Button variant="primary" size="lg" className="gap-2">
-            <span>استعراض مكتبات محافظتي</span>
-            <ExternalLink className="w-4 h-4" />
+            <span>العودة إلى لوحة التحكم</span>
           </Button>
         </Link>
       </div>

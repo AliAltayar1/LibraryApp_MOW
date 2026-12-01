@@ -12,7 +12,6 @@ import {
   LogIn,
   LogOut,
   ShieldCheck,
-  LayoutDashboard,
 } from "lucide-react";
 import { MinistryLogo } from "@/shared/MinistryLogo";
 import { Avatar } from "@/ui/Avatar";
@@ -166,23 +165,6 @@ export function MobileNavigation({ isOpen, onClose }) {
 
             {isAuthenticated && (
               <>
-                {user.role?.code !== "READER" && (
-                  <Link
-                    href="/dashboard"
-                    onClick={onClose}
-                    className={cn(
-                      "flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition-all bg-primary-50/70 text-primary border border-primary/20 hover:bg-primary hover:text-white"
-                    )}
-                  >
-                    <div className="flex items-center gap-2">
-                      <LayoutDashboard className="w-4 h-4 text-primary group-hover:text-white" />
-                      <span>لوحة التحكم الإدارية</span>
-                    </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary text-primary-900">
-                      إدارة
-                    </span>
-                  </Link>
-                )}
 
                 <Link
                   href="/profile"

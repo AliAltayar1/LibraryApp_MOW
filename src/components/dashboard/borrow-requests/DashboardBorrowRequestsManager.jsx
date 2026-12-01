@@ -17,7 +17,6 @@ import {
   User,
   Building2,
   MapPin,
-  ExternalLink,
   MessageSquare,
   ShieldCheck,
   AlertCircle,
@@ -385,15 +384,10 @@ export function DashboardBorrowRequestsManager() {
                         </div>
                         {(reqItem.book || reqItem.book_id) && (
                           <div className="text-[11px] text-foreground-subtle flex items-center gap-1.5 mt-0.5">
-                            <span>معرّف الكتاب: {reqItem.book_id || reqItem.book}</span>
-                            <Link
-                              href={`/books/${reqItem.book_id || reqItem.book}`}
-                              target="_blank"
-                              className="text-primary hover:underline inline-flex items-center gap-0.5"
-                            >
-                              <span>معاينة</span>
-                              <ExternalLink className="w-2.5 h-2.5" />
-                            </Link>
+                            <span>معرّف الكتاب:</span>
+                            <span className="font-mono text-[10px] bg-surface-muted px-1.5 py-0.5 rounded border border-border-subtle text-foreground-muted">
+                              #{reqItem.book_id || reqItem.book}
+                            </span>
                           </div>
                         )}
                       </td>

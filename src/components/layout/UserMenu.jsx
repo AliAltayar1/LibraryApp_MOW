@@ -10,8 +10,6 @@ import {
   LogOut,
   LogIn,
   ChevronDown,
-  ShieldCheck,
-  LayoutDashboard,
 } from "lucide-react";
 import { Avatar } from "@/ui/Avatar";
 import { Badge } from "@/ui/Badge";
@@ -130,22 +128,6 @@ export function UserMenu() {
           </div>
 
           <div className="space-y-0.5">
-            {user.role?.code !== "READER" && (
-              <Link
-                href="/dashboard"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between px-3 py-2 text-xs font-bold text-primary bg-primary-50/50 hover:bg-primary hover:text-white rounded-lg transition-colors group"
-                role="menuitem"
-              >
-                <div className="flex items-center gap-2">
-                  <LayoutDashboard className="w-4 h-4 text-primary group-hover:text-white" />
-                  <span>لوحة التحكم الإدارية</span>
-                </div>
-                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-secondary text-primary-900 group-hover:bg-white group-hover:text-primary">
-                  إدارة
-                </span>
-              </Link>
-            )}
 
             <Link
               href="/profile"

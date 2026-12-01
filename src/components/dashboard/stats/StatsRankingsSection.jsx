@@ -5,11 +5,10 @@ import Link from "next/link";
 import {
   Trophy,
   BookOpen,
-  Inbox,
+  // Inbox,
   Heart,
   Building2,
   MapPin,
-  ExternalLink,
   Flame,
   Award,
   Layers,
@@ -23,18 +22,19 @@ export function StatsRankingsSection({
   isLoading = false,
   scopeLevel = "MINISTRY",
 }) {
-  const [activeTab, setActiveTab] = useState("borrowed");
+  const [activeTab, setActiveTab] = useState("favorited");
 
   const {
-    most_borrowed_books = [],
-    most_requested_books = [],
+    // most_borrowed_books = [],
+    // most_requested_books = [],
     most_favorited_books = [],
-    most_active_libraries = [],
-    most_active_governorates = [],
+    // most_active_libraries = [],
+    // most_active_governorates = [],
     favorites_window = "LIFETIME",
   } = rankingsData || {};
 
   const tabs = [
+    /* مخفي مؤقتاً للعرض
     {
       id: "borrowed",
       label: "الكتب الأكثر استعارة",
@@ -49,6 +49,8 @@ export function StatsRankingsSection({
       count: most_requested_books.length,
       available: true,
     },
+    */
+
     {
       id: "favorited",
       label: "الأكثر بالمفضلة",
@@ -57,6 +59,7 @@ export function StatsRankingsSection({
       badge: "LIFETIME",
       available: true,
     },
+    /* مخفي مؤقتاً للعرض
     {
       id: "libraries",
       label: "المكتبات الأكثر نشاطاً",
@@ -71,10 +74,12 @@ export function StatsRankingsSection({
       count: most_active_governorates.length,
       available: scopeLevel === "MINISTRY" && most_active_governorates.length > 0,
     },
+    */
+
   ].filter((t) => t.available);
 
   // Fallback tab if current activeTab became unavailable
-  const currentTab = tabs.find((t) => t.id === activeTab) ? activeTab : "borrowed";
+  const currentTab = tabs.find((t) => t.id === activeTab) ? activeTab : "favorited";
 
   const getRankBadge = (index) => {
     if (index === 0) {
@@ -211,12 +216,11 @@ export function StatsRankingsSection({
 
                 {item.book_id && (
                   <Link
-                    href={`/books/${item.book_id}`}
-                    target="_blank"
+                    href="/dashboard/books"
                     className="p-1.5 rounded-lg text-foreground-subtle hover:text-primary hover:bg-primary-50 transition-colors"
-                    title="معاينة الكتاب"
+                    title="إدارة المصنف في اللوحة"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <BookOpen className="w-3.5 h-3.5" />
                   </Link>
                 )}
               </div>
@@ -240,7 +244,7 @@ export function StatsRankingsSection({
               لوائح الصدارة ومؤشرات التميز (Rankings)
             </h3>
             <p className="text-xs text-foreground-muted">
-              المصنفات والمؤسسات الأكثر طلباً ونشاطاً استناداً إلى سجلات النظام الفعلي
+              المصنفات الأكثر حفظاً في المفضلة
             </p>
           </div>
         </div>
@@ -311,11 +315,11 @@ export function StatsRankingsSection({
 
       {/* Rankings List Content */}
       <div className="pt-2">
-        {currentTab === "borrowed" && renderList(most_borrowed_books, "borrowed")}
-        {currentTab === "requested" && renderList(most_requested_books, "requested")}
+        {/* {currentTab === "borrowed" && renderList(most_borrowed_books, "borrowed")} */}
+        {/* {currentTab === "requested" && renderList(most_requested_books, "requested")} */}
         {currentTab === "favorited" && renderList(most_favorited_books, "favorited")}
-        {currentTab === "libraries" && renderList(most_active_libraries, "libraries")}
-        {currentTab === "governorates" && renderList(most_active_governorates, "governorates")}
+        {/* {currentTab === "libraries" && renderList(most_active_libraries, "libraries")} */}
+        {/* {currentTab === "governorates" && renderList(most_active_governorates, "governorates")} */}
       </div>
     </div>
   );

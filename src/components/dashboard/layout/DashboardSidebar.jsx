@@ -8,7 +8,7 @@ import {
   Building2,
   BookOpen,
   FolderTree,
-  Users,
+  // Users,
   BarChart3,
   ExternalLink,
   ShieldCheck,
@@ -16,8 +16,8 @@ import {
   X,
   Sparkles,
   Feather,
-  Inbox,
-  BookmarkCheck,
+  // Inbox,
+  // BookmarkCheck,
 } from "lucide-react";
 import { MinistryLogo } from "@/shared/MinistryLogo";
 import { cn } from "@/lib/utils";
@@ -42,6 +42,7 @@ export const DASHBOARD_NAV_ITEMS = [
     icon: BookOpen,
     badge: null,
   },
+  /* مخفي مؤقتاً للعرض
   {
     name: "طلبات الاستعارة",
     href: "/dashboard/borrow-requests",
@@ -54,6 +55,8 @@ export const DASHBOARD_NAV_ITEMS = [
     icon: BookmarkCheck,
     badge: null,
   },
+  */
+
   {
     name: "المؤلفون والعلماء",
     href: "/dashboard/authors",
@@ -66,12 +69,15 @@ export const DASHBOARD_NAV_ITEMS = [
     icon: FolderTree,
     badge: null,
   },
+  /* مخفي مؤقتاً للعرض
   {
     name: "المستخدمون والصلاحيات",
     href: "/dashboard/users",
     icon: Users,
     badge: null,
   },
+  */
+
   {
     name: "التقارير والإحصائيات",
     href: "/dashboard/analytics",
@@ -218,24 +224,10 @@ export function DashboardSidebar({ isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Bottom Section: Return to Public Library & User Profile */}
-        <div className="p-3 border-t border-border-subtle bg-surface-muted/60 space-y-2">
-          {/* Direct Link to Public Library */}
-          <Link
-            href="/"
-            className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-primary bg-surface border border-border hover:border-primary/40 hover:bg-primary-50 transition-all shadow-subtle group"
-          >
-            <div className="flex items-center gap-2">
-              <ExternalLink className="w-3.5 h-3.5 text-secondary group-hover:rotate-12 transition-transform" />
-              <span>المكتبة العامة (واجهة القراء)</span>
-            </div>
-            <span className="text-[10px] text-foreground-subtle group-hover:text-primary">
-              زيارة
-            </span>
-          </Link>
-
+        {/* Bottom Section: Authenticated User Profile */}
+        <div className="p-3 border-t border-border-subtle bg-surface-muted/60">
           {/* User mini badge */}
-          <div className="px-3 py-2 rounded-xl bg-surface border border-border-subtle flex items-center justify-between">
+          <div className="px-3 py-2.5 rounded-xl bg-surface border border-border-subtle flex items-center justify-between shadow-subtle">
             <div className="truncate">
               <p className="text-xs font-bold text-foreground truncate">
                 {userName}
@@ -244,7 +236,7 @@ export function DashboardSidebar({ isOpen, onClose }) {
                 {userRole}
               </p>
             </div>
-            <div className="w-2.5 h-2.5 rounded-full bg-success ring-4 ring-success/15" />
+            <div className="w-2.5 h-2.5 rounded-full bg-success ring-4 ring-success/15" title="متصل بالمنظومة" />
           </div>
         </div>
       </aside>

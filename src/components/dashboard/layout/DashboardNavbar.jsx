@@ -7,11 +7,10 @@ import {
   Menu,
   Bell,
   Search,
-  ExternalLink,
   User,
   LogOut,
   ChevronDown,
-  Shield,
+  // Shield,
   CheckCircle2,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -25,7 +24,7 @@ const PAGE_TITLES = {
   "/dashboard/books": "إدارة المصنفات والكتب والمخطوطات",
   "/dashboard/authors": "فهرس المؤلفين والعلماء",
   "/dashboard/categories": "التصنيفات والعلوم الشرعية",
-  "/dashboard/users": "إدارة المستخدمين وصلاحيات الوصول",
+  // "/dashboard/users": "إدارة المستخدمين وصلاحيات الوصول",
   "/dashboard/analytics": "التقارير والإحصائيات الرقمية",
 };
 
@@ -57,7 +56,7 @@ export function DashboardNavbar({ onMenuToggle }) {
   const handleLogout = async () => {
     setUserDropdownOpen(false);
     await logout();
-    router.push("/");
+    router.push("/login");
     router.refresh();
   };
 
@@ -98,16 +97,8 @@ export function DashboardNavbar({ onMenuToggle }) {
         </div>
       </div>
 
-      {/* Left side (in RTL): Search, Public Site Link, Notifications, User Profile */}
+      {/* Left side (in RTL): Notifications & User Profile */}
       <div className="flex items-center gap-2 sm:gap-3">
-        {/* Link back to public library */}
-        <Link
-          href="/"
-          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-primary bg-primary-50 border border-primary/20 hover:bg-primary hover:text-white transition-all shadow-subtle select-none"
-        >
-          <ExternalLink className="w-3.5 h-3.5" />
-          <span>زيارة المكتبة العامة</span>
-        </Link>
 
         {/* System Notifications Popover */}
         <div className="relative" ref={notifRef}>
@@ -128,7 +119,7 @@ export function DashboardNavbar({ onMenuToggle }) {
                   تنبيهات النظام الحكومي
                 </span>
                 <span className="text-[10px] font-semibold text-primary bg-primary-50 px-2 py-0.5 rounded-full">
-                  ٣ تنبيهات جديدة
+                  تنبيه جديد
                 </span>
               </div>
               <div className="space-y-2 text-xs">
@@ -143,6 +134,7 @@ export function DashboardNavbar({ onMenuToggle }) {
                     </p>
                   </div>
                 </div>
+                {/* مخفي مؤقتاً للعرض
                 <div className="p-2 rounded-xl bg-surface-muted/60 border border-border-subtle flex items-start gap-2.5">
                   <Shield className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
                   <div>
@@ -154,6 +146,8 @@ export function DashboardNavbar({ onMenuToggle }) {
                     </p>
                   </div>
                 </div>
+                */}
+
               </div>
             </div>
           )}
@@ -201,22 +195,24 @@ export function DashboardNavbar({ onMenuToggle }) {
               </div>
 
               <div className="space-y-0.5">
+                {/* مخفي مؤقتاً للعرض
                 <Link
-                  href="/profile"
+                  href="/dashboard/users"
+                  onClick={() => setUserDropdownOpen(false)}
+                  className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-foreground rounded-lg hover:bg-primary-50 hover:text-primary transition-colors"
+                >
+                  <Shield className="w-4 h-4 text-foreground-subtle" />
+                  <span>المستخدمون والصلاحيات</span>
+                </Link>
+                */}
+
+                <Link
+                  href="/dashboard"
                   onClick={() => setUserDropdownOpen(false)}
                   className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-foreground rounded-lg hover:bg-primary-50 hover:text-primary transition-colors"
                 >
                   <User className="w-4 h-4 text-foreground-subtle" />
-                  <span>الملف الشخصي للمشرف</span>
-                </Link>
-
-                <Link
-                  href="/"
-                  onClick={() => setUserDropdownOpen(false)}
-                  className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-foreground rounded-lg hover:bg-primary-50 hover:text-primary transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4 text-foreground-subtle" />
-                  <span>الانتقال للمكتبة العامة</span>
+                  <span>لوحة المتابعة المركزية</span>
                 </Link>
               </div>
 

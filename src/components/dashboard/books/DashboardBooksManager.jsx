@@ -394,7 +394,8 @@ export function DashboardBooksManager() {
 
     if (newTotal < currentBorrowed) {
       setFormErrors({
-        total_copies: `لا يمكن تقليل إجمالي النسخ إلى ${newTotal} لوجود ${currentBorrowed} نسخة مستعارة حالياً.`,
+        // total_copies: `لا يمكن تقليل إجمالي النسخ إلى ${newTotal} لوجود ${currentBorrowed} نسخة مستعارة حالياً.`,
+        total_copies: `الحد الأدنى لإجمالي النسخ حالياً هو ${currentBorrowed}.`,
       });
       return;
     }
@@ -681,7 +682,7 @@ export function DashboardBooksManager() {
               className="w-full text-xs rounded-xl border border-border bg-background px-3 py-2.5 text-foreground focus:border-primary focus:outline-none"
             >
               <option value="all">التوفر: الكل</option>
-              <option value="available">متاح للاستعارة</option>
+              <option value="available">متوفر</option>
               <option value="unavailable">غير متوفر (0)</option>
             </select>
           </div>
@@ -730,7 +731,7 @@ export function DashboardBooksManager() {
                   <th className="py-3 px-4 text-start">المؤلف</th>
                   <th className="py-3 px-4 text-start">التصنيف</th>
                   <th className="py-3 px-4 text-start">المكتبة والموقع</th>
-                  <th className="py-3 px-4 text-start">النسخ والاستعارة</th>
+                  <th className="py-3 px-4 text-start">النسخ الورقية</th>
                   <th className="py-3 px-4 text-center">الحالة</th>
                   <th className="py-3 px-4 text-center">الإجراءات</th>
                 </tr>
@@ -811,9 +812,12 @@ export function DashboardBooksManager() {
                             / {formatArabicNumber(book.total_copies)} إجمالي
                           </span>
                         </div>
+                        {/* مخفي مؤقتاً للعرض
                         <div className="text-[10px] text-foreground-subtle mt-0.5">
                           مستعارة حالياً: {formatArabicNumber(book.count_borrowed || 0)}
                         </div>
+                        */}
+
                       </td>
 
                       {/* Status Badges */}
@@ -1335,7 +1339,7 @@ export function DashboardBooksManager() {
                     className="w-full text-xs rounded-xl border border-border bg-background px-3.5 py-2.5 text-foreground focus:border-primary focus:outline-none"
                   />
                   <div className="text-[10px] text-foreground-subtle flex items-center justify-between">
-                    <span>النسخ المستعارة حالياً: {formatArabicNumber(editingBook.count_borrowed || 0)}</span>
+                    {/* <span>النسخ المستعارة حالياً: {formatArabicNumber(editingBook.count_borrowed || 0)}</span> */}
                     <span className="text-primary">المتاحة: {formatArabicNumber(editingBook.available_copies || 0)}</span>
                   </div>
                   {formErrors.total_copies && (
@@ -1481,7 +1485,7 @@ export function DashboardBooksManager() {
               </div>
 
               {/* Physical Inventory Stats */}
-              <div className="grid grid-cols-3 gap-2 p-3 bg-surface rounded-2xl border border-border text-center">
+              <div className="grid grid-cols-2 gap-2 p-3 bg-surface rounded-2xl border border-border text-center">
                 <div className="p-2 rounded-xl bg-surface-muted">
                   <div className="text-[10px] text-foreground-muted">إجمالي النسخ</div>
                   <div className="text-base font-extrabold text-foreground mt-0.5">
@@ -1494,12 +1498,15 @@ export function DashboardBooksManager() {
                     {formatArabicNumber(viewingBook.available_copies)}
                   </div>
                 </div>
+                {/* مخفي مؤقتاً للعرض
                 <div className="p-2 rounded-xl bg-surface-muted">
                   <div className="text-[10px] text-foreground-muted">المستعارة حالياً</div>
                   <div className="text-base font-extrabold text-secondary-hover mt-0.5">
                     {formatArabicNumber(viewingBook.count_borrowed || 0)}
                   </div>
                 </div>
+                */}
+
               </div>
 
               {/* Location & Meta info */}
@@ -1600,7 +1607,7 @@ export function DashboardBooksManager() {
                 تنبيه نظام الأرشفة:
               </div>
               <p>
-                الأرشفة لا تحذف الكتاب من قاعدة البيانات، بل تقوم بتحويل حالته إلى مؤرشف. يتم الحفاظ على عدد النسخ الفيزيائية وسجل الإعارات، ويمكن استعادته في أي وقت.
+                تغيّر الأرشفة حالة الكتاب إلى مؤرشف وتحافظ على عدد النسخ الورقية. يمكن استعادة الكتاب في أي وقت.
               </p>
             </div>
 

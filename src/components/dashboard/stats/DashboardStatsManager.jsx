@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import {
   LayoutDashboard,
-  Activity,
+  // Activity,
   Trophy,
   BarChart2,
   PieChart,
@@ -16,7 +16,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { dashboardStatsService } from "@/services/dashboardStatsService";
 import { StatsScopeBar } from "./StatsScopeBar";
 import { StatsOverviewCards } from "./StatsOverviewCards";
-import { StatsTimelineChart } from "./StatsTimelineChart";
+// import { StatsTimelineChart } from "./StatsTimelineChart";
 import { StatsRankingsSection } from "./StatsRankingsSection";
 import { StatsDistributionsSection } from "./StatsDistributionsSection";
 import { StatsCatalogBreakdown } from "./StatsCatalogBreakdown";
@@ -43,13 +43,13 @@ export function DashboardStatsManager() {
 
   // Data States
   const [overviewData, setOverviewData] = useState(null);
-  const [timelineData, setTimelineData] = useState([]);
+  // const [timelineData, setTimelineData] = useState([]);
   const [rankingsData, setRankingsData] = useState(null);
   const [distributionsData, setDistributionsData] = useState(null);
 
   // Loading States
   const [loadingOverview, setLoadingOverview] = useState(true);
-  const [loadingTimeline, setLoadingTimeline] = useState(true);
+  // const [loadingTimeline, setLoadingTimeline] = useState(true);
   const [loadingRankings, setLoadingRankings] = useState(true);
   const [loadingDistributions, setLoadingDistributions] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -88,6 +88,7 @@ export function DashboardStatsManager() {
     }
   }, [getCurrentFilters]);
 
+  /* مخفي مؤقتاً للعرض
   // 2. Fetch Timeline
   const fetchTimeline = useCallback(async () => {
     setLoadingTimeline(true);
@@ -102,6 +103,7 @@ export function DashboardStatsManager() {
       setLoadingTimeline(false);
     }
   }, [getCurrentFilters]);
+  */
 
   // 3. Fetch Rankings
   const fetchRankings = useCallback(
@@ -144,15 +146,14 @@ export function DashboardStatsManager() {
       return;
     }
 
-    // Launch all 4 independent requests in parallel
     fetchOverview();
-    fetchTimeline();
+    // fetchTimeline();
     fetchRankings();
     fetchDistributions();
   }, [
     isReader,
     fetchOverview,
-    fetchTimeline,
+    // fetchTimeline,
     fetchRankings,
     fetchDistributions,
   ]);
@@ -162,7 +163,7 @@ export function DashboardStatsManager() {
     setIsRefreshing(true);
     await Promise.all([
       fetchOverview(),
-      fetchTimeline(),
+      // fetchTimeline(),
       fetchRankings(),
       fetchDistributions(),
     ]);
@@ -223,7 +224,7 @@ export function DashboardStatsManager() {
   const scopeLevel = resolvedScope?.level || "MINISTRY";
 
   const isGlobalLoading =
-    loadingOverview && loadingTimeline && loadingRankings && loadingDistributions;
+    loadingOverview && loadingRankings && loadingDistributions;
 
   return (
     <div className="space-y-6">
@@ -275,6 +276,7 @@ export function DashboardStatsManager() {
           <span>المؤشرات العامة (Overview)</span>
         </button>
 
+        {/* مخفي مؤقتاً للعرض
         <button
           type="button"
           onClick={() => setActiveTab("timeline")}
@@ -288,6 +290,7 @@ export function DashboardStatsManager() {
           <Activity className="w-3.5 h-3.5" />
           <span>الخط الزمني (Timeline)</span>
         </button>
+        */}
 
         <button
           type="button"
@@ -352,7 +355,7 @@ export function DashboardStatsManager() {
             </div>
           )}
 
-          {/* SECTION 2: TIMELINE CHART */}
+          {/* مخفي مؤقتاً للعرض
           {(activeTab === "all" || activeTab === "timeline") && (
             <div className="animate-in fade-in duration-200">
               <StatsTimelineChart
@@ -361,6 +364,7 @@ export function DashboardStatsManager() {
               />
             </div>
           )}
+          */}
 
           {/* SECTION 3: RANKINGS SECTION */}
           {(activeTab === "all" || activeTab === "rankings") && (

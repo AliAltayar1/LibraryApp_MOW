@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { BookOpen, ExternalLink, ArrowLeft, Eye, Download } from "lucide-react";
+import { BookOpen, ArrowLeft, Eye, Download } from "lucide-react";
 import { formatArabicNumber } from "@/lib/utils";
 
 export function RecentBooksTable({ books = [] }) {
@@ -39,7 +39,7 @@ export function RecentBooksTable({ books = [] }) {
               <th className="py-2.5 px-3 text-start font-semibold">التصنيف</th>
               <th className="py-2.5 px-3 text-start font-semibold">الصيغة</th>
               <th className="py-2.5 px-3 text-start font-semibold">المطالعة</th>
-              <th className="py-2.5 px-3 text-start font-semibold rounded-e-lg">معاينة</th>
+              <th className="py-2.5 px-3 text-start font-semibold rounded-e-lg">إدارة</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border-subtle">
@@ -80,13 +80,12 @@ export function RecentBooksTable({ books = [] }) {
                 </td>
                 <td className="py-3 px-3">
                   <Link
-                    href={`/books/${book.id}`}
-                    target="_blank"
+                    href="/dashboard/books"
                     className="p-1.5 rounded-lg text-foreground-muted hover:text-primary hover:bg-primary-50 inline-flex items-center gap-1 transition-colors"
-                    title="معاينة في المكتبة العامة"
+                    title="إدارة المصنف في اللوحة"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span className="text-[10px]">عرض</span>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span className="text-[10px]">إدارة</span>
                   </Link>
                 </td>
               </tr>

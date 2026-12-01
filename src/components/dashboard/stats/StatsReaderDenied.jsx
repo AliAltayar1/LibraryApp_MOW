@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ShieldAlert, BookOpen, ArrowLeft, LogOut } from "lucide-react";
+import { ShieldAlert, LogOut } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 export function StatsReaderDenied() {
@@ -30,20 +29,12 @@ export function StatsReaderDenied() {
         </p>
 
         <div className="space-y-3">
-          <Link
-            href="/"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-white text-sm font-bold shadow-subtle hover:bg-primary-hover transition-all"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>الانتقال إلى واجهة المكتبة العامة</span>
-          </Link>
-
           <button
             type="button"
             onClick={logout}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-border text-foreground-muted hover:text-error hover:bg-red-50 text-xs font-semibold transition-all"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-white text-sm font-bold shadow-subtle hover:bg-primary-hover transition-all"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-4 h-4" />
             <span>تسجيل الخروج والتبديل لحساب إداري</span>
           </button>
         </div>

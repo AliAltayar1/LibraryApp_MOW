@@ -4,19 +4,19 @@ import React from "react";
 import {
   BookOpen,
   Layers,
-  BookmarkCheck,
-  Inbox,
-  Users,
+  // BookmarkCheck,
+  // Inbox,
+  // Users,
   Building2,
   TrendingUp,
-  RotateCcw,
+  // RotateCcw,
   FileCheck2,
   Heart,
   Feather,
   FolderTree,
   ShieldCheck,
   AlertOctagon,
-  Percent,
+  // Percent,
   CheckCircle,
   XCircle,
   Clock,
@@ -30,10 +30,10 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
   const {
     scope,
     organization,
-    users,
+    // users,
     catalog = {},
-    borrowing = {},
-    requests = {},
+    // borrowing = {},
+    // requests = {},
     favorites = {},
   } = overviewData;
 
@@ -44,9 +44,10 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
   // Copies calculations
   const totalCopies = catalog.total_copies ?? 0;
   const availableCopies = catalog.available_copies ?? 0;
-  const borrowedCopies = catalog.borrowed_copies ?? (totalCopies - availableCopies);
+  // const borrowedCopies = catalog.borrowed_copies ?? (totalCopies - availableCopies);
   const availablePercentage = totalCopies > 0 ? Math.round((availableCopies / totalCopies) * 100) : 0;
 
+  /* مخفي مؤقتاً للعرض
   // Requests calculations
   const reqCurrent = requests.current || {};
   const reqPeriod = requests.period || {};
@@ -56,6 +57,7 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
   // Borrowing calculations
   const borrowCurrent = borrowing.current || {};
   const borrowPeriod = borrowing.period || {};
+  */
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
@@ -83,7 +85,7 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
         </div>
 
         {/* Snapshot KPI Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Card 1: Total Catalog Books */}
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">
             <div>
@@ -147,11 +149,14 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
                   style={{ width: `${availablePercentage}%` }}
                   title={`متاح: ${availablePercentage}%`}
                 />
+                {/* مخفي مؤقتاً للعرض
                 <div
                   className="bg-secondary h-full transition-all duration-700"
                   style={{ width: `${100 - availablePercentage}%` }}
                   title={`معار: ${100 - availablePercentage}%`}
                 />
+                */}
+
               </div>
 
               <div className="flex items-center justify-between text-[11px] pt-1 border-t border-border-subtle">
@@ -162,6 +167,7 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
                     {formatArabicNumber(availableCopies)}
                   </span>
                 </div>
+                {/* مخفي مؤقتاً للعرض
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-secondary" />
                   <span className="text-foreground-subtle">معارة:</span>
@@ -169,11 +175,13 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
                     {formatArabicNumber(borrowedCopies)}
                   </span>
                 </div>
+                */}
+
               </div>
             </div>
           </div>
 
-          {/* Card 3: Active Borrows Currently */}
+          {/* مخفي مؤقتاً للعرض
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -197,7 +205,6 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
             </div>
           </div>
 
-          {/* Card 4: Pending Requests */}
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -218,11 +225,13 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
               <span>تتطلب مراجعة واعتماد أمين المكتبة</span>
             </div>
           </div>
+          */}
+
         </div>
 
         {/* Extended Snapshot Row: Users, Organization, Authors & Favorites */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Users Card */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* مخفي مؤقتاً للعرض
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle flex flex-col justify-between">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold text-foreground-muted">
@@ -274,6 +283,7 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
               </div>
             )}
           </div>
+          */}
 
           {/* Organization Card */}
           {organization ? (
@@ -401,8 +411,8 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
         </div>
 
         {/* Period KPI Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {/* Period 1: Borrows Created */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* مخفي مؤقتاً للعرض
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -434,7 +444,6 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
             </div>
           </div>
 
-          {/* Period 2: Returns Completed */}
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -455,7 +464,6 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
             </p>
           </div>
 
-          {/* Period 3: New Requests Created */}
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -476,7 +484,6 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
             </p>
           </div>
 
-          {/* Period 4: Approval & Decisions */}
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -511,6 +518,7 @@ export function StatsOverviewCards({ overviewData, periodInfo }) {
               </div>
             </div>
           </div>
+          */}
 
           {/* Period 5: Favorites Added in Period */}
           <div className="p-5 rounded-3xl bg-surface border border-border shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group">

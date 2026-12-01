@@ -114,10 +114,11 @@ export function AuthProvider({ children }) {
         password,
       });
 
-      if (loginData?.user) {
-        setUser(loginData.user);
+      let resolvedUser = loginData?.user || null;
+      if (resolvedUser) {
+        setUser(resolvedUser);
         if (typeof window !== "undefined") {
-          localStorage.setItem(STORAGE_KEYS.USER_DATA, JSON.stringify(loginData.user));
+          localStorage.setItem(STORAGE_KEYS.USER_DATA, JSON.stringify(resolvedUser));
         }
       }
 
@@ -125,15 +126,21 @@ export function AuthProvider({ children }) {
       try {
         const [meData, profileData] = await Promise.all([
           authService.getCurrentUser(),
-          profileService.getProfile(),
+          profileService.getProfile().catch(() => null),
         ]);
-        if (meData) setUser(meData);
+        if (meData) {
+          resolvedUser = meData;
+          setUser(meData);
+          if (typeof window !== "undefined") {
+            localStorage.setItem(STORAGE_KEYS.USER_DATA, JSON.stringify(meData));
+          }
+        }
         if (profileData) setProfile(profileData);
       } catch (profileErr) {
         console.warn("Could not fetch profile right after login:", profileErr);
       }
 
-      return loginData;
+      return { ...loginData, user: resolvedUser };
     } finally {
       setIsLoading(false);
     }

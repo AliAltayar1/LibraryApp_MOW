@@ -216,15 +216,6 @@ export function LibraryDetailView({ libraryId }) {
                     )}
                   </div>
                 </div>
-
-                {isStaff && (
-                  <Link href="/dashboard/libraries">
-                    <Button variant="outline" size="sm" className="gap-1.5 text-xs whitespace-nowrap">
-                      <span>إدارة المكتبة في اللوحة</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </Button>
-                  </Link>
-                )}
               </div>
             </Card>
 

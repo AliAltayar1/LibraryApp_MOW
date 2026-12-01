@@ -109,16 +109,6 @@ export function LibrariesDirectoryView() {
                 لوزارة الأوقاف، لخدمة القراء والباحثين في مختلف المحافظات.
               </p>
             </div>
-
-            {/* Staff Quick Link */}
-            {isStaff && (
-              <Link href="/dashboard/libraries">
-                <Button variant="secondary" size="sm" className="gap-2 text-xs font-bold shadow-subtle">
-                  <span>لوحة إدارة المكتبات</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </Button>
-              </Link>
-            )}
           </div>
         </div>
 

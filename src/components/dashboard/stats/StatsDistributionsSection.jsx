@@ -26,17 +26,17 @@ import { formatArabicNumber, cn } from "@/lib/utils";
 
 const MINISTRY_METRICS = [
   { key: "books_count", label: "عدد الكتب", color: "#0d4a37" },
-  { key: "period_borrows_count", label: "استعارات الفترة", color: "#c29b38" },
-  { key: "active_borrows_count", label: "الاستعارات النشطة", color: "#10b981" },
+  // { key: "period_borrows_count", label: "استعارات الفترة", color: "#c29b38" },
+  // { key: "active_borrows_count", label: "الاستعارات النشطة", color: "#10b981" },
   { key: "libraries_count", label: "عدد المكتبات", color: "#2563eb" },
-  { key: "readers_count", label: "عدد القراء", color: "#8b5cf6" },
+  // { key: "readers_count", label: "عدد القراء", color: "#8b5cf6" },
 ];
 
 const GOV_METRICS = [
   { key: "books_count", label: "عدد الكتب", color: "#0d4a37" },
-  { key: "period_borrows_count", label: "استعارات الفترة", color: "#c29b38" },
-  { key: "active_borrows_count", label: "الاستعارات النشطة", color: "#10b981" },
-  { key: "librarians_count", label: "أمناء المكتبات", color: "#2563eb" },
+  // { key: "period_borrows_count", label: "استعارات الفترة", color: "#c29b38" },
+  // { key: "active_borrows_count", label: "الاستعارات النشطة", color: "#10b981" },
+  // { key: "librarians_count", label: "أمناء المكتبات", color: "#2563eb" },
 ];
 
 export function StatsDistributionsSection({
@@ -251,10 +251,13 @@ export function StatsDistributionsSection({
                 </th>
                 <th className="p-3 text-center">عدد الكتب</th>
                 {isMinistry && <th className="p-3 text-center">المكتبات</th>}
+                {/* مخفي مؤقتاً للعرض
                 {isMinistry && <th className="p-3 text-center">القراء</th>}
                 {!isMinistry && <th className="p-3 text-center">أمناء المكتبة</th>}
                 <th className="p-3 text-center">الاستعارات النشطة</th>
                 <th className="p-3 text-center">استعارات الفترة</th>
+                */}
+
               </tr>
             </thead>
             <tbody className="divide-y divide-border-subtle">
@@ -279,6 +282,7 @@ export function StatsDistributionsSection({
                       {formatArabicNumber(item.libraries_count ?? 0)}
                     </td>
                   )}
+                  {/* مخفي مؤقتاً للعرض
                   {isMinistry && (
                     <td className="p-3 text-center font-semibold text-primary">
                       {formatArabicNumber(item.readers_count ?? 0)}
@@ -295,6 +299,8 @@ export function StatsDistributionsSection({
                   <td className="p-3 text-center font-bold text-secondary-hover">
                     {formatArabicNumber(item.period_borrows_count ?? 0)}
                   </td>
+                  */}
+
                 </tr>
               ))}
             </tbody>

@@ -22,10 +22,11 @@ import { MinistryLogo } from "@/shared/MinistryLogo";
 import { ErrorAlert } from "@/shared/ErrorAlert";
 import { authService } from "@/services/authService";
 import { useAuth } from "@/hooks/useAuth";
+import { isDashboardUser } from "@/lib/constants";
 
 export function RegisterForm() {
   const router = useRouter();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   const [form, setForm] = useState({
     username: "",
@@ -50,9 +51,13 @@ export function RegisterForm() {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      router.replace("/profile");
+      if (isDashboardUser(user)) {
+        router.replace("/dashboard");
+      } else {
+        router.replace("/");
+      }
     }
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, user, router]);
 
   // Load active governorates from backend
   useEffect(() => {

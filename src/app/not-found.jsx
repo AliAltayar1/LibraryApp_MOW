@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { Container } from "@/shared/Container";
 import { Button } from "@/ui/Button";
-import { BookX, Home, Search } from "lucide-react";
+import { BookX, Home } from "lucide-react";
+// import { Search } from "lucide-react"; // مخفي مؤقتاً للعرض
 
 export default function NotFound() {
   return (
@@ -28,12 +29,14 @@ export default function NotFound() {
               <span>العودة للرئيسية</span>
             </Button>
           </Link>
+          {/* مخفي مؤقتاً للعرض
           <Link href="/books">
             <Button variant="outline" size="md" className="gap-2">
               <Search className="w-4 h-4" />
               <span>فهرس الكتب</span>
             </Button>
           </Link>
+          */}
         </div>
       </Container>
     </div>

@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { Plus, BookOpen, FolderTree, Users, Building2, Sparkles, Inbox, BookmarkCheck } from "lucide-react";
+import { Plus, BookOpen, Building2 } from "lucide-react";
+// import { Users, Inbox, BookmarkCheck } from "lucide-react";
 
 export function QuickActions({ onOpenAddModal }) {
   return (
@@ -21,7 +22,7 @@ export function QuickActions({ onOpenAddModal }) {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {/* Add Book */}
         {onOpenAddModal ? (
           <button
@@ -72,7 +73,7 @@ export function QuickActions({ onOpenAddModal }) {
           </span>
         </Link>
 
-        {/* Borrow Requests */}
+        {/* مخفي مؤقتاً للعرض
         <Link
           href="/dashboard/borrow-requests"
           className="flex flex-col items-center justify-center p-4 rounded-xl border border-border bg-surface hover:bg-surface-muted hover:border-border-strong transition-all text-center group"
@@ -88,7 +89,6 @@ export function QuickActions({ onOpenAddModal }) {
           </span>
         </Link>
 
-        {/* Borrows Management */}
         <Link
           href="/dashboard/borrows"
           className="flex flex-col items-center justify-center p-4 rounded-xl border border-border bg-surface hover:bg-surface-muted hover:border-border-strong transition-all text-center group"
@@ -104,7 +104,6 @@ export function QuickActions({ onOpenAddModal }) {
           </span>
         </Link>
 
-        {/* Users & Permissions */}
         <Link
           href="/dashboard/users"
           className="flex flex-col items-center justify-center p-4 rounded-xl border border-border bg-surface hover:bg-surface-muted hover:border-border-strong transition-all text-center group"
@@ -119,6 +118,7 @@ export function QuickActions({ onOpenAddModal }) {
             الصلاحيات وحظر الاستعارة
           </span>
         </Link>
+        */}
 
         {/* Libraries Management */}
         <Link

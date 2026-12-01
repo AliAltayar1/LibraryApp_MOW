@@ -38,6 +38,32 @@ export const ROLES = {
   },
 };
 
+export const DASHBOARD_ROLE_CODES = [
+  "SUPERUSER",
+  "MINISTRY_ADMIN",
+  "GOVERNORATE_ADMIN",
+  "LIBRARIAN",
+];
+
+/**
+ * Checks whether a user account belongs to the administrative dashboard
+ * (SUPERUSER, MINISTRY_ADMIN, GOVERNORATE_ADMIN, LIBRARIAN, is_staff, is_superuser).
+ */
+export function isDashboardUser(user) {
+  if (!user) return false;
+  const roleCode =
+    user?.role?.code ||
+    (typeof user?.role === "string" ? user.role : "") ||
+    "";
+
+  if (roleCode === ROLES.READER.code) return false;
+
+  return (
+    DASHBOARD_ROLE_CODES.includes(roleCode) ||
+    Boolean(user.is_superuser || user.is_staff)
+  );
+}
+
 export const NAVIGATION_LINKS = [
   { name: "الرئيسية", href: "/" },
   { name: "الكتب والمطبوعات", href: "/books" },

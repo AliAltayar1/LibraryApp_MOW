@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import {
   BookOpen,
   Scroll,
-  Users,
+  // Users,
   Download,
   AlertCircle,
   FileCheck,
@@ -39,7 +39,7 @@ export function DashboardOverviewView({
         </div>
 
         {/* 4 Core KPIs */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <StatCard
             title={stats.totalBooks.label}
             value={stats.totalBooks.formatted}
@@ -60,6 +60,7 @@ export function DashboardOverviewView({
             variant="secondary"
           />
 
+          {/* مخفي مؤقتاً للعرض
           <StatCard
             title={stats.registeredResearchers.label}
             value={stats.registeredResearchers.formatted}
@@ -69,6 +70,7 @@ export function DashboardOverviewView({
             icon={Users}
             variant="emerald"
           />
+          */}
 
           <StatCard
             title={stats.totalDownloads.label}

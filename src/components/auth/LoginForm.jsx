@@ -1,33 +1,29 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+// import Link from "next/link"; // مخفي مؤقتاً للعرض
 import {
   User,
   Lock,
   Eye,
   EyeOff,
-  AlertCircle,
-  CheckCircle2,
-  ShieldCheck,
-  Building2,
+  Loader2,
   ArrowRight,
-  UserPlus,
+  // UserPlus, // مخفي مؤقتاً للعرض
 } from "lucide-react";
 import { Button } from "@/ui/Button";
 import { Input } from "@/ui/Input";
 import { MinistryLogo } from "@/shared/MinistryLogo";
 import { ErrorAlert } from "@/shared/ErrorAlert";
 import { useAuth } from "@/hooks/useAuth";
+import { isDashboardUser } from "@/lib/constants";
 
 export function LoginForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const redirectPath = searchParams.get("redirect") || "/profile";
-  const justRegistered = searchParams.get("registered") === "1";
 
-  const { login, isAuthenticated, isLoading: authLoading } = useAuth();
+  const { login, logout, isAuthenticated, isLoading: authLoading, user } = useAuth();
+  const canAccessDashboard = isAuthenticated && isDashboardUser(user);
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -36,22 +32,16 @@ export function LoginForm() {
   const [errorMessage, setErrorMessage] = useState("");
   const [errorCode, setErrorCode] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
-  const [successMessage, setSuccessMessage] = useState(
-    justRegistered
-      ? "تم إنشاء حساب القارئ بنجاح! يمكنك الآن تسجيل الدخول مباشرة باستخدام اسم المستخدم أو البريد الإلكتروني."
-      : ""
-  );
-
-  // Redirect if already authenticated
   useEffect(() => {
-    if (!authLoading && isAuthenticated) {
-      router.replace(redirectPath);
+    if (!authLoading && canAccessDashboard) {
+      router.replace("/dashboard");
     }
-  }, [isAuthenticated, authLoading, redirectPath, router]);
+  }, [authLoading, canAccessDashboard, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage("");
+    setErrorCode("");
     setFieldErrors({});
 
     if (!identifier.trim()) {
@@ -66,18 +56,16 @@ export function LoginForm() {
     setIsLoading(true);
 
     try {
-      await login({
+      const loginResult = await login({
         identifier: identifier.trim(),
         password,
       });
 
-      setSuccessMessage("تم تسجيل الدخول بنجاح، جاري تحويلك...");
-      setTimeout(() => {
-        router.push(redirectPath);
-        router.refresh();
-      }, 500);
+      if (!isDashboardUser(loginResult?.user)) {
+        await logout();
+        setErrorMessage("بيانات الدخول لا تمنح صلاحية الوصول إلى لوحة الإدارة.");
+      }
     } catch (err) {
-      setIsLoading(false);
       setErrorMessage(
         err.message || "اسم المستخدم أو كلمة المرور غير صحيحة."
       );
@@ -85,8 +73,19 @@ export function LoginForm() {
       if (err.errors && typeof err.errors === "object") {
         setFieldErrors(err.errors);
       }
+    } finally {
+      setIsLoading(false);
     }
   };
+
+  if ((authLoading && !isLoading) || canAccessDashboard) {
+    return (
+      <div role="status" className="flex items-center justify-center gap-2 text-sm text-foreground-muted">
+        <Loader2 className="w-5 h-5 animate-spin text-primary" />
+        جاري التحقق من صلاحية الدخول...
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-md mx-auto">
@@ -104,7 +103,7 @@ export function LoginForm() {
 
             <div>
               <h1 className="text-xl sm:text-2xl font-bold text-foreground font-arabic">
-                تسجيل الدخول الموحد
+                تسجيل دخول الإدارة
               </h1>
               <p className="text-xs text-foreground-muted mt-1 leading-relaxed">
                 المنصة الرقمية لإدارة المراجع والمخطوطات
@@ -113,17 +112,6 @@ export function LoginForm() {
               </p>
             </div>
           </div>
-
-          {/* Success Banner */}
-          {successMessage && (
-            <div
-              role="alert"
-              className="p-3.5 rounded-xl bg-success/10 border border-success/30 text-success text-xs flex items-center gap-2.5 animate-in fade-in"
-            >
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-success" />
-              <span>{successMessage}</span>
-            </div>
-          )}
 
           {/* Error Banner */}
           <ErrorAlert
@@ -226,7 +214,7 @@ export function LoginForm() {
             </Button>
           </form>
 
-          {/* Registration Link Card */}
+          {/* مخفي مؤقتاً للعرض
           <div className="pt-3 border-t border-border-subtle text-center space-y-2">
             <p className="text-xs text-foreground-muted">
               ليس لديك حساب بعد؟
@@ -239,21 +227,11 @@ export function LoginForm() {
               <span>إنشاء حساب قارئ جديد</span>
             </Link>
           </div>
-
-          {/* Institutional Note */}
-          <div className="pt-3 border-t border-border-subtle text-[11px] text-foreground-muted space-y-1.5 text-start">
-            <div className="flex items-center gap-1.5 text-primary font-semibold">
-              <ShieldCheck className="w-4 h-4 text-secondary shrink-0" />
-              <span>نظام الدخول الموحد (JWT / HttpOnly)</span>
-            </div>
-            <p className="leading-relaxed text-foreground-subtle text-[10px]">
-              المنصة مخصصة لخدمة الباحثين والقراء والكوادر الإشرافية في وزارة الأوقاف السورية.
-            </p>
-          </div>
+          */}
         </div>
       </div>
 
-      {/* Return to Home link */}
+      {/* مخفي مؤقتاً للعرض
       <div className="text-center mt-6">
         <Link
           href="/"
@@ -262,6 +240,7 @@ export function LoginForm() {
           <span>العودة إلى الصفحة الرئيسية للمكتبة</span>
         </Link>
       </div>
+      */}
     </div>
   );
 }

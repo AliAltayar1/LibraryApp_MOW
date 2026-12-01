@@ -1,4 +1,6 @@
-import React from "react";
+import { redirect } from "next/navigation";
+
+/* مخفي مؤقتاً للعرض
 import { DashboardBorrowRequestsManager } from "@/components/dashboard/borrow-requests/DashboardBorrowRequestsManager";
 
 export const metadata = {
@@ -6,7 +8,9 @@ export const metadata = {
   description:
     "متابعة واعتماد طلبات الاستعارة المقدمة من الباحثين والقراء وفق النظام الموحد لوزارة الأوقاف السورية.",
 };
+*/
 
 export default function DashboardBorrowRequestsPage() {
-  return <DashboardBorrowRequestsManager />;
+  // return <DashboardBorrowRequestsManager />;
+  redirect("/dashboard");
 }

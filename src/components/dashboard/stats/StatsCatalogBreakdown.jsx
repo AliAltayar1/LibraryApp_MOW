@@ -9,12 +9,12 @@ import {
   Tooltip,
   Legend,
 } from "recharts";
-import { Layers, PieChart as PieIcon, CheckCircle2, XCircle, Clock } from "lucide-react";
+import { PieChart as PieIcon /*, Layers, CheckCircle2, XCircle, Clock */ } from "lucide-react";
 import { formatArabicNumber } from "@/lib/utils";
 
-const COPIES_COLORS = ["#0d4a37", "#c29b38"];
+// const COPIES_COLORS = ["#0d4a37", "#c29b38"];
 const BOOKS_COLORS = ["#10b981", "#d97706", "#ef4444"];
-const REQUESTS_COLORS = ["#10b981", "#ef4444", "#f59e0b"];
+// const REQUESTS_COLORS = ["#10b981", "#ef4444", "#f59e0b"];
 
 export function StatsCatalogBreakdown({ overviewData }) {
   const [isMounted, setIsMounted] = useState(false);
@@ -25,8 +25,9 @@ export function StatsCatalogBreakdown({ overviewData }) {
 
   if (!overviewData) return null;
 
-  const { catalog = {}, requests = {} } = overviewData;
+  const { catalog = {} /*, requests = {} */ } = overviewData;
 
+  /* مخفي مؤقتاً للعرض
   const totalCopies = catalog.total_copies || 0;
   const availableCopies = catalog.available_copies || 0;
   const borrowedCopies = catalog.borrowed_copies || (totalCopies - availableCopies);
@@ -35,6 +36,7 @@ export function StatsCatalogBreakdown({ overviewData }) {
     { name: "نسخ متاحة للإعارة", value: availableCopies },
     { name: "نسخ معارة حالياً", value: borrowedCopies },
   ];
+  */
 
   const booksData = [
     { name: "مصنفات نشطة", value: catalog.active_books_count || 0 },
@@ -42,6 +44,7 @@ export function StatsCatalogBreakdown({ overviewData }) {
     { name: "غير متوفرة حالياً", value: catalog.unavailable_books_count || 0 },
   ].filter((d) => d.value > 0);
 
+  /* مخفي مؤقتاً للعرض
   const reqPeriod = requests.period || {};
   const reqCurrent = requests.current || {};
   const requestsData = [
@@ -49,6 +52,7 @@ export function StatsCatalogBreakdown({ overviewData }) {
     { name: "طلبات مرفوضة", value: reqPeriod.rejected_requests || 0 },
     { name: "طلبات معلقة قيد النظر", value: reqCurrent.pending_requests || 0 },
   ].filter((d) => d.value > 0);
+  */
 
   const CustomPieTooltip = ({ active, payload }) => {
     if (!active || !payload || !payload.length) return null;
@@ -71,8 +75,9 @@ export function StatsCatalogBreakdown({ overviewData }) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      {/* 1. Copies Donut */}
+    <div className="grid grid-cols-1 gap-6">
+      {/* مخفي مؤقتاً للعرض — توزيع النسخ الورقية */}
+      {/*
       <div className="p-5 sm:p-6 rounded-3xl bg-surface border border-border shadow-subtle flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between mb-2">
@@ -133,6 +138,7 @@ export function StatsCatalogBreakdown({ overviewData }) {
           </div>
         </div>
       </div>
+      */}
 
       {/* 2. Books Status Donut */}
       <div className="p-5 sm:p-6 rounded-3xl bg-surface border border-border shadow-subtle flex flex-col justify-between">
@@ -196,7 +202,7 @@ export function StatsCatalogBreakdown({ overviewData }) {
         </div>
       </div>
 
-      {/* 3. Requests Decisions Donut */}
+      {/* مخفي مؤقتاً للعرض — طلبات الاستعارة
       <div className="p-5 sm:p-6 rounded-3xl bg-surface border border-border shadow-subtle flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between mb-2">
@@ -264,6 +270,7 @@ export function StatsCatalogBreakdown({ overviewData }) {
           </div>
         </div>
       </div>
+      */}
     </div>
   );
 }

@@ -119,9 +119,9 @@ export function FavoritesGrid() {
           </div>
         </div>
         <div className="pt-2">
-          <Link href="/dashboard">
+          <Link href="/books">
             <Button variant="primary" size="md">
-              الانتقال إلى لوحة التحكم الإدارية
+              استكشاف كتب المكتبة
             </Button>
           </Link>
         </div>
