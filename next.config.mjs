@@ -39,7 +39,7 @@ const nextConfig = {
       },
       // مخفي مؤقتاً للعرض
       {
-        source: "/dashboard/:section(users|borrow-requests|borrows)",
+        source: "/dashboard/:section(borrow-requests|borrows)",
         destination: "/dashboard",
         permanent: false,
         missing: [{ type: "header", key: "accept", value: ".*application/json.*" }],

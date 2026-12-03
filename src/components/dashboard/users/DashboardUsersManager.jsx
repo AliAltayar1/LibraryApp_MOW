@@ -13,15 +13,15 @@ import {
   KeyRound,
   UserX,
   UserCheck,
-  Ban,
-  Unlock,
+  // Ban,
+  // Unlock,
   RotateCw,
   Phone,
   MapPin,
   Calendar,
   X,
   Loader2,
-  BookOpen,
+  // BookOpen,
   UserCheck2,
   BookmarkCheck,
 } from "lucide-react";
@@ -301,7 +301,7 @@ export function DashboardUsersManager() {
     }
   };
 
-  // Toggle Borrowing Block
+  /* مخفي مؤقتاً للعرض
   const handleToggleBorrowing = async (targetUser) => {
     const isCurrentlyBlocked = !!targetUser.borrowing_blocked;
     setActionLoadingId(targetUser.id);
@@ -329,6 +329,7 @@ export function DashboardUsersManager() {
       setActionLoadingId(null);
     }
   };
+  */
 
   // Reset Password Submit
   const handleResetPasswordSubmit = async (e) => {
@@ -552,7 +553,7 @@ export function DashboardUsersManager() {
                     <tr className="border-b border-border-subtle bg-surface-muted/60 text-foreground-subtle font-semibold">
                       <th className="py-3 px-4 text-start">المستخدم</th>
                       <th className="py-3 px-4 text-start">الدور التنظيمي</th>
-                      <th className="py-3 px-4 text-start">حالة الاستعارة</th>
+                      {/* <th className="py-3 px-4 text-start">حالة الاستعارة</th> */}
                       <th className="py-3 px-4 text-start">تاريخ التسجيل</th>
                       <th className="py-3 px-4 text-end">إجراءات الإدارة</th>
                     </tr>
@@ -570,7 +571,7 @@ export function DashboardUsersManager() {
                         "م"
                       ).toUpperCase();
 
-                      const isBorrowingBlocked = !!u.borrowing_blocked;
+                      // const isBorrowingBlocked = !!u.borrowing_blocked;
                       const isSelf = currentUser?.id === u.id;
                       const isTargetSuperuser = u.role?.code === "SUPERUSER";
                       const isActionLoading = actionLoadingId === u.id;
@@ -616,7 +617,7 @@ export function DashboardUsersManager() {
                             </span>
                           </td>
 
-                          {/* Borrowing status */}
+                          {/* مخفي مؤقتاً للعرض
                           <td className="py-3.5 px-4">
                             {isBorrowingBlocked ? (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-error border border-red-200">
@@ -635,6 +636,7 @@ export function DashboardUsersManager() {
                               </span>
                             )}
                           </td>
+                          */}
 
                           {/* Date joined */}
                           <td className="py-3.5 px-4 text-foreground-muted">
@@ -644,7 +646,7 @@ export function DashboardUsersManager() {
                           {/* Actions */}
                           <td className="py-3.5 px-4 text-end">
                             <div className="inline-flex items-center justify-end gap-1.5">
-                              {/* Toggle Borrowing */}
+                              {/* مخفي مؤقتاً للعرض
                               {!isSelf && !isTargetSuperuser && (
                                 <Button
                                   variant="ghost"
@@ -670,6 +672,7 @@ export function DashboardUsersManager() {
                                   )}
                                 </Button>
                               )}
+                              */}
 
                               {/* Reset Password */}
                               {!isSelf && !isTargetSuperuser && (

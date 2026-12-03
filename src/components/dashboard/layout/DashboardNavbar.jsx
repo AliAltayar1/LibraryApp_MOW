@@ -10,7 +10,7 @@ import {
   User,
   LogOut,
   ChevronDown,
-  // Shield,
+  Shield,
   CheckCircle2,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,7 +24,7 @@ const PAGE_TITLES = {
   "/dashboard/books": "إدارة المصنفات والكتب والمخطوطات",
   "/dashboard/authors": "فهرس المؤلفين والعلماء",
   "/dashboard/categories": "التصنيفات والعلوم الشرعية",
-  // "/dashboard/users": "إدارة المستخدمين وصلاحيات الوصول",
+  "/dashboard/users": "إدارة المستخدمين وصلاحيات الوصول",
   "/dashboard/analytics": "التقارير والإحصائيات الرقمية",
 };
 
@@ -195,7 +195,6 @@ export function DashboardNavbar({ onMenuToggle }) {
               </div>
 
               <div className="space-y-0.5">
-                {/* مخفي مؤقتاً للعرض
                 <Link
                   href="/dashboard/users"
                   onClick={() => setUserDropdownOpen(false)}
@@ -204,7 +203,6 @@ export function DashboardNavbar({ onMenuToggle }) {
                   <Shield className="w-4 h-4 text-foreground-subtle" />
                   <span>المستخدمون والصلاحيات</span>
                 </Link>
-                */}
 
                 <Link
                   href="/dashboard"

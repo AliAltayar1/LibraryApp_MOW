@@ -8,7 +8,7 @@ import {
   Building2,
   BookOpen,
   FolderTree,
-  // Users,
+  Users,
   BarChart3,
   ExternalLink,
   ShieldCheck,
@@ -69,15 +69,12 @@ export const DASHBOARD_NAV_ITEMS = [
     icon: FolderTree,
     badge: null,
   },
-  /* مخفي مؤقتاً للعرض
   {
     name: "المستخدمون والصلاحيات",
     href: "/dashboard/users",
     icon: Users,
     badge: null,
   },
-  */
-
   {
     name: "التقارير والإحصائيات",
     href: "/dashboard/analytics",

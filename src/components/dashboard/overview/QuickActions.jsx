@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { Plus, BookOpen, Building2 } from "lucide-react";
-// import { Users, Inbox, BookmarkCheck } from "lucide-react";
+import { Plus, BookOpen, Building2, Users } from "lucide-react";
+// import { Inbox, BookmarkCheck } from "lucide-react";
 
 export function QuickActions({ onOpenAddModal }) {
   return (
@@ -22,7 +22,7 @@ export function QuickActions({ onOpenAddModal }) {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Add Book */}
         {onOpenAddModal ? (
           <button
@@ -103,6 +103,7 @@ export function QuickActions({ onOpenAddModal }) {
             إرجاع وإعارة مباشرة
           </span>
         </Link>
+        */}
 
         <Link
           href="/dashboard/users"
@@ -115,10 +116,9 @@ export function QuickActions({ onOpenAddModal }) {
             سجل المستخدمين
           </span>
           <span className="text-[10px] text-foreground-subtle mt-0.5">
-            الصلاحيات وحظر الاستعارة
+            إدارة الحسابات والصلاحيات
           </span>
         </Link>
-        */}
 
         {/* Libraries Management */}
         <Link
